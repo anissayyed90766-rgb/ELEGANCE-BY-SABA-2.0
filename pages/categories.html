@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categories - Elegance By Saba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 28px;
+    padding: 20px 40px 60px 40px;
+  }
+  .category-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    text-align: center;
+    padding: 64px 24px;
+    cursor: pointer;
+    transition: all 0.35s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+    box-shadow: var(--shadow-soft);
+  }
+  .category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-hover);
+  }
+  .category-card h3 { font-size: 32px; margin: 0; }
+  .category-card p { color: var(--accent-color); font-weight: 500; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo"><a href="/">Elegance By Saba</a></div>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/products.html">Products</a>
+    <a href="/categories.html" style="color:var(--accent-color);">Categories</a>
+    <a href="/orders.html">My Orders</a>
+  </nav>
+  <div class="nav-actions">
+    <input placeholder="Search..." id="searchInput" onkeypress="if(event.key==='Enter') window.location.href='/products.html?q='+this.value">
+    <a href="/cart.html" class="cart-btn">Cart (<span id="cartCount">0</span>)</a>
+  </div>
+</header>
+
+<div class="main-wrapper full-width">
+  <div class="section-header" style="margin-top:40px;">
+    <h2>Shop by Collection ✿</h2>
+    <p>Explore our dreamy blush, pastel &amp; occasion edits ♡</p>
+  </div>
+
+  <div class="category-grid"></div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  renderCategoriesUI();
+</script>
+</body>
+</html>

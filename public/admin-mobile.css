@@ -1,0 +1,44 @@
+/* Admin panel - MOBILE LAYER (public/admin-mobile.css). Sirf phone par; desktop par kuch change nahi. */
+@media (max-width: 700px) {
+  body { overflow-x: hidden; }
+  input, select, textarea { font-size: 16px; }
+  .topbar { padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+  .topbar h2 { font-size: 20px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #whoami { display: none; }
+  .view { padding: 14px 12px 80px; }
+  .card { padding: 16px; margin-bottom: 16px; }
+  .btn { min-height: 40px; }
+
+  /* toolbar: search / filter / add button poori width me */
+  .toolbar { gap: 8px; }
+  .toolbar input, .toolbar select { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .toolbar .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* tables -> cards (har row ek card, labels JS se aate hain) */
+  .table-wrap { overflow: visible; background: none; border: 0; }
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; box-sizing: border-box; }
+  .table-wrap thead { display: none; }
+  .table-wrap tr { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 6px 14px; margin-bottom: 12px; }
+  .table-wrap td {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    padding: 8px 0; border-bottom: 1px dashed var(--border); white-space: normal; text-align: right; min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .table-wrap td::before { content: attr(data-label); flex: none; font-size: 12.5px; font-weight: 600; color: var(--dark); text-align: left; }
+  .table-wrap td[data-label=""]::before { display: none; }
+  .table-wrap td[data-label=""] { justify-content: flex-start; }
+  .table-wrap td.wrap { min-width: 0; }
+  .table-wrap td.actions { flex-wrap: wrap; justify-content: flex-end; }
+  .table-wrap td.actions .btn { margin-left: 0; }
+  .table-wrap tr td:last-child { border-bottom: 0; }
+  .table-wrap td[colspan] { justify-content: center; text-align: center; }
+  .table-wrap td[colspan]::before { display: none; }
+
+  /* popups (add product etc.) */
+  .modal-bg { padding: 10px; }
+  .modal, .modal.wide { padding: 18px 16px; border-radius: 14px; }
+  .modal-foot { flex-direction: column-reverse; }
+  .modal-foot .btn { width: 100%; justify-content: center; }
+  .view .card a, code { overflow-wrap: anywhere; word-break: break-word; }
+  .toast { max-width: calc(100vw - 24px); }
+}

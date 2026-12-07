@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf2f6"/>
+      <stop offset="100%" stop-color="#e7bfd0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#g)"/>
+  <circle cx="490" cy="120" r="110" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="110" cy="620" r="140" fill="#ffffff" fill-opacity="0.3"/>
+  <path d="M240 165 C255 140, 345 140, 360 165 L385 245 L350 260 L345 225 L340 295 L425 540 C360 568, 240 568, 175 540 L260 295 L255 225 L250 260 L215 245 Z" fill="#fffdf9" fill-opacity="0.88" stroke="#8c4460" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M260 295 Q300 315 340 295" fill="none" stroke="#8c4460" stroke-width="3"/>
+  <circle cx="300" cy="305" r="6" fill="#8c4460"/>
+  <text x="300" y="630" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#8c4460">Back Bow Silhouette</text>
+  <text x="300" y="668" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="2" fill="#8c4460" fill-opacity="0.78">Tailored Fit</text>
+</svg>

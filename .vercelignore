@@ -1,0 +1,5 @@
+__pycache__
+*.pyc
+store.db
+.secret_key
+migrate_old_data.py

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Elegance By Saba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .auth-container {
+    max-width: 470px; margin: 48px auto; background: var(--card-bg); padding: 38px;
+    border-radius: 24px; border: 1px solid var(--border-color); box-shadow: var(--shadow-soft);
+  }
+  .auth-title { font-size: 34px; margin-bottom: 24px; text-align: center; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 14px; }
+  .form-group input {
+    width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 12px;
+    font-family: 'Inter', sans-serif; box-sizing: border-box;
+  }
+  .btn-submit {
+    width: 100%; background: linear-gradient(135deg, var(--accent-color), #c96a86); color: white; border: none;
+    padding: 15px; border-radius: 999px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px;
+  }
+  .auth-link { text-align: center; margin-top: 20px; font-size: 14px; }
+  .auth-link a { color: var(--accent-color); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo"><a href="/">Elegance By Saba</a></div>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/products.html">Products</a>
+    <a href="/categories.html">Categories</a>
+  </nav>
+  <div class="nav-actions">
+    <a href="/login.html" style="font-weight:600; color:var(--text-main); text-decoration:none;">Login</a>
+  </div>
+</header>
+
+<div class="main-wrapper">
+  <div class="auth-container">
+    <h2 class="auth-title">Create an Account ♡</h2>
+    <div id="registerForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Choose a username">
+      </div>
+      <div class="form-group">
+        <label>Email (optional)</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Birthday (optional, for birthday gifts 🎀)</label>
+        <input type="date" id="birthday">
+      </div>
+      <div class="form-group">
+        <label>Referral Code (optional)</label>
+        <input type="text" id="referralCode" placeholder="Friend's referral code">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Create a password (6+ chars)">
+      </div>
+      <button class="btn-submit" onclick="register()">Join Elegance By Saba ♡</button>
+    </div>
+    <div id="googleWrap" style="display:none; margin-top:22px; text-align:center;">
+      <div style="display:flex; align-items:center; gap:10px; color:var(--text-main); font-size:13px; margin-bottom:14px;">
+        <span style="flex:1; height:1px; background:var(--border-color);"></span>or<span style="flex:1; height:1px; background:var(--border-color);"></span>
+      </div>
+      <div id="googleBtn" style="display:flex; justify-content:center;"></div>
+    </div>
+    <div class="auth-link">
+      Already have an account? <a href="/login.html">Login here</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  const refParam = new URLSearchParams(location.search).get('ref');
+  if (refParam) document.getElementById('referralCode').value = refParam;
+
+  async function register() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const email = document.getElementById('email').value.trim();
+    const birthday = document.getElementById('birthday').value;
+    const referral_code = document.getElementById('referralCode').value.trim();
+
+    if (!username || !password) { alert("Please fill username and password"); return; }
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password, email, birthday, referral_code })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        alert("Welcome! Please login ♡");
+        window.location.href = "/login.html";
+      } else {
+        alert(data.error || "Registration failed");
+      }
+    } catch (err) { alert("Error registering"); }
+  }
+</script>
+</body>
+</html>

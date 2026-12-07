@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Panel - Elegance By Saba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="admin-mobile.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen hidden">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <h1>Admin Login ♡</h1>
+    <p class="muted">Sign in to manage your boutique.</p>
+    <label>Username<input type="text" name="username" autocomplete="username" required autofocus></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <div id="loginError" class="form-error"></div>
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    <a class="back-link" href="#" id="forgotLink">Forgot password?</a>
+    <a class="back-link" href="/">&larr; Back to store</a>
+  </form>
+  <form id="recoverForm" class="login-card hidden" autocomplete="off">
+    <h1>Reset admin password</h1>
+    <p class="muted">Enter the <strong>ADMIN_RECOVERY_KEY</strong> from your server environment variables.</p>
+    <label>Recovery key<input type="password" name="recovery_key" required></label>
+    <label>Admin username (leave empty for first admin)<input type="text" name="username"></label>
+    <label>New password (8+ characters)<input type="password" name="new_password" minlength="8" required></label>
+    <label>Confirm new password<input type="password" name="confirm" minlength="8" required></label>
+    <div id="recoverError" class="form-error"></div>
+    <button class="btn btn-primary btn-block" type="submit">Reset password</button>
+    <a class="back-link" href="#" id="backToLogin">&larr; Back to sign in</a>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span id="brandName">Elegance By Saba</span><small>Studio ♡</small></div>
+    <nav id="nav">
+      <a href="#dashboard" data-route="dashboard">📊 Dashboard &amp; Reports</a>
+      <a href="#orders" data-route="orders">📦 Orders <span class="pill hidden" id="pendingPill"></span></a>
+      <a href="#invoices" data-route="invoices">🧾 Invoices</a>
+      <a href="#products" data-route="products">👗 Products &amp; Stock</a>
+      <a href="#categories" data-route="categories">🗂️ Categories</a>
+      <a href="#returns" data-route="returns">↩️ Returns <span class="pill hidden" id="retPill"></span></a>
+      <a href="#customers" data-route="customers">👥 Customers</a>
+      <a href="#marketing" data-route="marketing">🏷️ Marketing &amp; Loyalty</a>
+      <a href="#shipping" data-route="shipping">🚚 Shipping</a>
+      <a href="#payments" data-route="payments">💳 Payments / QR <span class="pill hidden" id="payPill"></span></a>
+      <a href="#site" data-route="site">📝 Site Content</a>
+      <a href="#theme" data-route="theme">🎨 Theme &amp; 3D</a>
+      <a href="#popup" data-route="popup">🎁 Offer Popup</a>
+      <a href="#google" data-route="google">🌐 Google &amp; SEO</a>
+      <a href="#safety" data-route="safety">🛡️ Security &amp; Backups</a>
+      <a href="#account" data-route="account">🔒 Account</a>
+    </nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">View store ↗</a>
+      <a href="#" id="logoutBtn">Log out</a>
+    </div>
+  </aside>
+  <div class="backdrop hidden" id="backdrop"></div>
+  <main class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <h2 id="pageTitle">Dashboard</h2>
+      <span class="muted" id="whoami"></span>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="admin.js"></script>
+<script src="admin-mobile.js"></script>
+</body>
+</html>

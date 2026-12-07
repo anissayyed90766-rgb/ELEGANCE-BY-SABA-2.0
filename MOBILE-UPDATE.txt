@@ -1,0 +1,23 @@
+MOBILE UPDATE - kya add/badla hai
+=================================
+NAYI files (public/ folder me):
+  public/mobile.css         -> poori storefront ko mobile-friendly banati hai
+  public/admin-mobile.css   -> admin panel ke liye mobile layout
+  public/admin-mobile.js    -> admin tables ko phone par cards banata hai
+
+BADLI hui files:
+  public/script.js          -> 1 line: "/mobile.css" load hoti hai
+  public/sw.js              -> cache version elegance-by-saba-v1 + mobile.css
+  pages/admin.html          -> 2 lines: admin-mobile.css aur admin-mobile.js link
+
+Baaki sab (app.py, database.py, pages/*.html, etc.) bilkul original hai.
+GitHub par poora folder replace karein ya sirf upar ki files upload karein.
+
+GOOGLE / SEO FIX (app.py me 2 chhote changes):
+  - robots.txt: Googlebot ko /api/products, /api/categories, /api/settings allow kiye
+    (products isi API se load hote hain; pehle block the, isliye Google ko products nahi dikhte the)
+  - har page ke <head> me <link rel="stylesheet" href="/mobile.css"> (mobile layout Google ko seedha HTML me dikhe)
+Google verification file (google0968e13447db56e9.html), sitemap.xml aur SEO tags pehle jaise hi hain.
+
+SAB BADLI HUI FILES: public/mobile.css, public/admin-mobile.css, public/admin-mobile.js,
+  public/script.js, public/sw.js, pages/admin.html, app.py

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Elegance By Saba</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .auth-container {
+    max-width: 450px;
+    margin: 60px auto;
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+  .auth-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+  }
+  .btn-submit {
+    width: 100%;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 10px;
+  }
+  .btn-submit:hover {
+    background: var(--accent-hover);
+  }
+  .auth-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .auth-link a {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo"><a href="/">Elegance By Saba</a></div>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/products.html">Products</a>
+    <a href="/categories.html">Categories</a>
+  </nav>
+  <div class="nav-actions">
+    <a href="/register.html" style="font-weight:600; color:var(--text-main); text-decoration:none;">Register</a>
+  </div>
+</header>
+
+<div class="main-wrapper">
+  <div class="auth-container">
+    <h2 class="auth-title">Welcome Back</h2>
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+      <button class="btn-submit" onclick="login()">Login</button>
+    </div>
+    <div id="googleWrap" style="display:none; margin-top:22px; text-align:center;">
+      <div style="display:flex; align-items:center; gap:10px; color:var(--text-main); font-size:13px; margin-bottom:14px;">
+        <span style="flex:1; height:1px; background:var(--border-color);"></span>or<span style="flex:1; height:1px; background:var(--border-color);"></span>
+      </div>
+      <div id="googleBtn" style="display:flex; justify-content:center;"></div>
+    </div>
+    <div class="auth-link">
+      Don't have an account? <a href="/register.html">Register here</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  async function login() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    if(!username || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+    
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      
+      const data = await res.json();
+      
+      if(res.ok) {
+        localStorage.setItem("user", data.username);
+        window.location.href = "/";
+      } else {
+        alert(data.error || "Login failed");
+      }
+    } catch (err) {
+      alert("Error logging in");
+    }
+  }
+</script>
+</body>
+</html>

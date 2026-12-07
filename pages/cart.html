@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Bag - Elegance By Saba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .cart-container {
+    max-width: 860px;
+    margin: 40px auto;
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+  }
+  .ship-bar {
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, var(--blush), var(--lavender));
+    color: var(--text-dark);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .cart-item img {
+    width: 84px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-right: 20px;
+  }
+  .cart-item-details { flex: 1; }
+  .cart-item-title { font-size: 18px; font-weight: 600; margin: 0 0 4px 0; }
+  .cart-item-variant { font-size: 13px; color: var(--text-main); opacity: 0.85; margin-bottom: 4px; }
+  .cart-item-price { color: var(--accent-color); font-weight: 600; }
+  .cart-item-remove {
+    background: transparent;
+    border: none;
+    color: #c0392b;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-left: 16px;
+  }
+  .cart-summary { margin-top: 26px; text-align: right; }
+  .cart-total {
+    font-size: 26px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-dark);
+    margin: 10px 0 20px;
+    font-weight: 700;
+  }
+  .btn-checkout {
+    background: linear-gradient(135deg, var(--accent-color), #c96a86);
+    color: white;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-weight: 600;
+    display: inline-block;
+  }
+  .empty-cart { text-align: center; padding: 40px; color: var(--text-main); }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo"><a href="/">Elegance By Saba</a></div>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/products.html">Products</a>
+    <a href="/categories.html">Categories</a>
+    <a href="/orders.html">My Orders</a>
+  </nav>
+  <div class="nav-actions">
+    <input placeholder="Search..." id="searchInput" onkeypress="if(event.key==='Enter') window.location.href='/products.html?q='+this.value">
+    <a href="/cart.html" class="cart-btn" style="background:var(--accent-color); color:white;">Cart (<span id="cartCount">0</span>)</a>
+  </div>
+</header>
+
+<div class="main-wrapper full-width">
+  <div class="cart-container">
+    <h2 style="margin-top:0; font-size:32px;">Your Blush Bag ♡</h2>
+    <div id="fullCartBox"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  function renderFullCart() {
+    const box = document.getElementById("fullCartBox");
+    if (cart.length === 0) {
+      box.innerHTML = `
+        <div class="empty-cart">
+          <h3>Your bag is empty ♡</h3>
+          <p>Looks like you haven't added any lovely pieces yet.</p>
+          <a href="/products.html" class="btn-primary" style="text-decoration:none; display:inline-block; margin-top:15px;">Browse Collection ✿</a>
+        </div>`;
+      return;
+    }
+    let subtotal = 0;
+    const shipFee = Number(siteSettings.shipping_fee || 0);
+    const freeMin = Number(siteSettings.free_shipping_min || 0);
+    const rowsHtml = cart.map((i, idx) => {
+      subtotal += i.price * i.qty;
+      const variant = [i.size ? 'Size: ' + i.size : '', i.color ? 'Colour: ' + i.color : ''].filter(Boolean).join(' · ');
+      return `
+        <div class="cart-item">
+          <img src="${esc(i.image || PLACEHOLDER)}" alt="${esc(i.name)}">
+          <div class="cart-item-details">
+            <h4 class="cart-item-title"><a href="/product.html?id=${Number(i.id)}" style="color:inherit;text-decoration:none;">${esc(i.name)}</a></h4>
+            ${variant ? `<div class="cart-item-variant">${esc(variant)}</div>` : ''}
+            <div class="cart-item-price">${money(i.price)}</div>
+          </div>
+          <div class="qty-ctl">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)" aria-label="Decrease">&minus;</button>
+            <span>${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)" aria-label="Increase">+</button>
+          </div>
+          <button class="cart-item-remove" onclick="removeCartItem(${idx})">Remove</button>
+        </div>`;
+    }).join('');
+
+    const shipping = (freeMin > 0 && subtotal >= freeMin) ? 0 : shipFee;
+    const shipMsg = freeMin > 0
+      ? (subtotal >= freeMin
+          ? `✿ You unlocked FREE shipping! ♡`
+          : `Add ${money(freeMin - subtotal)} more to unlock FREE shipping ♡`)
+      : '';
+
+    box.innerHTML = `${shipMsg ? `<div class="ship-bar">${shipMsg}</div>` : ''}${rowsHtml}
+      <div class="cart-summary">
+        <div class="sum-row" style="justify-content:flex-end;gap:24px;"><span>Subtotal:</span><strong>${money(subtotal)}</strong></div>
+        <div class="sum-row" style="justify-content:flex-end;gap:24px;"><span>Estimated Shipping:</span><strong>${shipping === 0 ? 'Free ♡' : money(shipping)}</strong></div>
+        <div class="cart-total">Total: ${money(subtotal + shipping)}</div>
+        <a href="/checkout.html" class="btn-checkout">Proceed to Checkout &rarr;</a>
+      </div>`;
+  }
+  function changeQty(idx, d) {
+    const item = cart[idx];
+    if (!item) return;
+    const n = item.qty + d;
+    if (n < 1) return removeCartItem(idx);
+    if (item.stock != null && n > item.stock) { toast("Only " + item.stock + " available"); return; }
+    item.qty = n; saveCart(); renderFullCart();
+  }
+  function removeCartItem(idx) {
+    cart.splice(idx, 1);
+    saveCart(); renderFullCart();
+  }
+  (async () => { await init(); await loadSettings(); renderFullCart(); })();
+</script>
+</body>
+</html>

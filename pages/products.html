@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products - Elegance By Saba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .filter-bar {
+    margin: 14px 40px 6px;
+    padding: 18px 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .filter-bar label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-bar select, .filter-bar input[type="number"] {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text-dark);
+  }
+  .filter-bar input[type="number"] { width: 92px; }
+  .filter-count { margin-left: auto; font-size: 13.5px; color: var(--text-main); font-weight: 500; }
+  @media (max-width: 768px) {
+    .filter-bar { margin: 12px; padding: 14px; gap: 10px; }
+    .filter-count { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo"><a href="/">Elegance By Saba</a></div>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/products.html" style="color:var(--accent-color);">Products</a>
+    <a href="/categories.html">Categories</a>
+    <a href="/orders.html">My Orders</a>
+  </nav>
+  <div class="nav-actions">
+    <input placeholder="Search..." id="searchInput" onkeypress="if(event.key==='Enter') applyAllFilters()">
+    <a href="/cart.html" class="cart-btn">Cart (<span id="cartCount">0</span>)</a>
+  </div>
+</header>
+
+<div class="main-wrapper full-width">
+  <div class="section-header" style="margin-top:34px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+    <div>
+      <h2>Our Collection ✿</h2>
+      <p>Filter by category, size, colour &amp; price ♡</p>
+    </div>
+    <div class="filters">
+      <button onclick="setCat('all')">All</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <label>Size
+      <select id="fSize"><option value="">All sizes</option></select>
+    </label>
+    <label>Colour
+      <select id="fColor"><option value="">All colours</option></select>
+    </label>
+    <label>Max ₹
+      <input type="number" id="fMaxPrice" placeholder="Any" min="0" step="100">
+    </label>
+    <label style="cursor:pointer;">
+      <input type="checkbox" id="fInStock"> In stock only
+    </label>
+    <label>Sort
+      <select id="fSort">
+        <option value="newest">Newest</option>
+        <option value="featured">Featured ♡</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="rating">Top Rated ★</option>
+      </select>
+    </label>
+    <button type="button" class="btn-secondary" style="padding:7px 14px; font-size:13px;" onclick="resetFilters()">Reset</button>
+    <span class="filter-count" id="fCount"></span>
+  </div>
+
+  <section id="productGrid" class="grid"></section>
+</div>
+
+<script src="script.js"></script>
+<script>
+  let activeCat = 'all';
+
+  function setCat(cat) {
+    activeCat = cat;
+    document.querySelectorAll('.filters button').forEach(b => {
+      b.classList.toggle('active', (cat === 'all' && b.textContent === 'All') || b.textContent === cat);
+    });
+    applyAllFilters();
+  }
+
+  function populateFacetDropdowns() {
+    const sizes = new Set();
+    const colors = new Set();
+    products.forEach(p => {
+      (p.sizes || []).forEach(s => sizes.add(s));
+      (p.colors || []).forEach(c => { if (c && c.name) colors.add(c.name); });
+    });
+    const sSel = document.getElementById('fSize');
+    [...sizes].forEach(s => sSel.insertAdjacentHTML('beforeend', `<option value="${esc(s)}">${esc(s)}</option>`));
+    const cSel = document.getElementById('fColor');
+    [...colors].sort().forEach(c => cSel.insertAdjacentHTML('beforeend', `<option value="${esc(c)}">${esc(c)}</option>`));
+  }
+
+  function applyAllFilters() {
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const sz = document.getElementById('fSize').value;
+    const clr = document.getElementById('fColor').value;
+    const maxP = parseFloat(document.getElementById('fMaxPrice').value);
+    const inStock = document.getElementById('fInStock').checked;
+    const sort = document.getElementById('fSort').value;
+
+    let list = products.filter(p => {
+      if (activeCat !== 'all' && p.category !== activeCat) return false;
+      if (q) {
+        const hay = (p.name + ' ' + p.category + ' ' + (p.description || '') + ' ' + (p.colors || []).map(c => c.name).join(' ')).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (sz && !(p.sizes || []).includes(sz)) return false;
+      if (clr && !(p.colors || []).some(c => c.name === clr)) return false;
+      if (!isNaN(maxP) && maxP > 0 && p.price > maxP) return false;
+      if (inStock && p.stock <= 0) return false;
+      return true;
+    });
+
+    if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+    else if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+    else if (sort === 'featured') list.sort((a, b) => (b.featured - a.featured) || (b.bestseller - a.bestseller));
+    else if (sort === 'rating') list.sort((a, b) => (b.avg_rating || 0) - (a.avg_rating || 0));
+
+    document.getElementById('fCount').textContent = `${list.length} piece${list.length === 1 ? '' : 's'} shown`;
+    renderProducts(list);
+  }
+
+  function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('fSize').value = '';
+    document.getElementById('fColor').value = '';
+    document.getElementById('fMaxPrice').value = '';
+    document.getElementById('fInStock').checked = false;
+    document.getElementById('fSort').value = 'newest';
+    setCat('all');
+  }
+
+  async function loadProductsPage() {
+    await init();
+    await renderCategoriesUI();
+    // override filter button click behavior to use setCat
+    document.querySelectorAll('.filters button').forEach(b => {
+      const cat = b.textContent === 'All' ? 'all' : b.textContent;
+      b.onclick = () => setCat(cat);
+    });
+    populateFacetDropdowns();
+
+    ['fSize', 'fColor', 'fSort', 'fInStock'].forEach(id => document.getElementById(id).addEventListener('change', applyAllFilters));
+    document.getElementById('fMaxPrice').addEventListener('input', applyAllFilters);
+    document.getElementById('searchInput').addEventListener('input', applyAllFilters);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const q = urlParams.get('q');
+    const cat = urlParams.get('cat');
+    if (q) document.getElementById('searchInput').value = q;
+    if (cat) setCat(cat);
+    else setCat('all');
+  }
+  loadProductsPage();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegance By Saba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo"><a href="/">Elegance By Saba</a></div>
+  <nav class="nav-links">
+    <a href="/">Home</a>
+    <a href="/products.html">Products</a>
+    <a href="/categories.html">Categories</a>
+    <a href="/orders.html">My Orders</a>
+  </nav>
+  <div class="nav-actions">
+    <input placeholder="Search dresses, gowns..." id="searchInput" onkeypress="if(event.key==='Enter') window.location.href='/products.html?q='+this.value">
+    <a href="/cart.html" class="cart-btn">Cart (<span id="cartCount">0</span>)</a>
+  </div>
+</header>
+
+<div class="main-wrapper full-width">
+  <!-- Full-screen Cinematic 3D Parallax Hero -->
+  <section class="hero-stage">
+    <div class="hero-orb orb-blush" data-parallax="0.35"></div>
+    <div class="hero-orb orb-lavender" data-parallax="-0.3"></div>
+    <div class="hero-orb orb-peach" data-parallax="0.22"></div>
+
+    <div class="hero" data-parallax="0.08" data-parallax-tilt="2.5">
+      <div class="hero-content">
+        <span class="badge" id="heroBadge">✿ NEW ROMANTIC SEASON ✿</span>
+        <h1 id="heroTitle">Elegance Woven in Blush &amp; Grace</h1>
+        <p id="heroText">Discover dreamy dresses, heirloom gowns, and soft everyday silhouettes crafted for women and little ones. ♡</p>
+        <div class="hero-buttons">
+          <a href="/products.html" class="btn-primary magnetic-btn" id="heroBtn">Explore the Collection ✿</a>
+          <button type="button" class="btn-secondary magnetic-btn" onclick="aiAssistant()">✨ Smart Stylist</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>100% Curated</strong><span>Blush, Cream &amp; Pastel Edits</span></div>
+          <div class="hero-stat"><strong>Love Points ♡</strong><span>Earn Rewards Every Order</span></div>
+          <div class="hero-stat"><strong>Easy Exchanges</strong><span>7-Day Gentle Returns</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image" id="heroImageWrap" style="display:none;" data-parallax="-0.16" data-parallax-tilt="-3">
+          <img id="heroImg" src="" alt="Featured Collection">
+        </div>
+        <div class="hero-collage" id="heroCollage" data-parallax="-0.16" data-parallax-tilt="-3">
+          <span class="floating-pill top-left float-gentle">✿ Spring Blush Edit</span>
+          <span class="floating-pill mid-right float-gentle-alt">🎀 Handpicked Elegance</span>
+          <div class="collage-card main float-gentle">
+            <img src="/demo/prod-rose-midi.svg" alt="Rosewater Silk Midi">
+          </div>
+          <div class="collage-card side float-gentle-alt">
+            <img src="/demo/prod-lavender-gown.svg" alt="Lavender Organza Gown">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Collection Categories -->
+  <div class="ornament-divider" data-parallax="0.06">✿ ♡ ✿</div>
+  <div class="section-header" style="margin-top:16px;">
+    <h2>Dreamy Collections ❀</h2>
+    <p>Curated silhouettes across blush dresses, evening gowns &amp; little princess edits</p>
+  </div>
+  <section class="cat-strip" id="homeCategories"></section>
+
+  <!-- Featured Arrivals -->
+  <div class="section-header">
+    <h2 id="featuredTitle">Curated Arrivals ♡</h2>
+    <p id="featuredSubtitle">Handpicked blush, lavender &amp; cream pieces loved by our community</p>
+  </div>
+  <section id="productGrid" class="grid"></section>
+
+  <!-- Romantic Mid-Page Banner -->
+  <section class="collection-strip reveal-3d" data-parallax="0.08">
+    <div>
+      <h3>Earn Love Points on Every Order ♡</h3>
+      <p>Sign in, save your wishlist, redeem points at checkout &amp; enjoy birthday surprises 🎀</p>
+    </div>
+    <a href="/account.html" class="btn-primary magnetic-btn">My Loyalty &amp; Account &rarr;</a>
+  </section>
+
+  <!-- Bestsellers -->
+  <div class="section-header">
+    <h2 id="bestsellerTitle">Bestselling Darlings ❀</h2>
+    <p id="bestsellerSubtitle">Timeless silhouettes ordered again and again</p>
+  </div>
+  <section id="bestsellerGrid" class="grid"></section>
+
+  <!-- Recently Viewed (shown when user has viewed items) -->
+  <div id="recentSection" style="display:none;">
+    <div class="section-header">
+      <h2>Recently Viewed ♡</h2>
+      <p>Pieces that caught your eye</p>
+    </div>
+    <section id="recentGrid" class="grid"></section>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  async function loadHome() {
+    await init();
+    const featured = products.filter(p => p.featured);
+    renderProducts((featured.length ? featured : products).slice(0, 8), 'productGrid');
+
+    const bestsellers = products.filter(p => p.bestseller);
+    renderProducts((bestsellers.length ? bestsellers : products.slice().reverse()).slice(0, 4), 'bestsellerGrid');
+
+    try {
+      const cats = await (await fetch('/api/categories')).json();
+      const catEl = document.getElementById('homeCategories');
+      if (catEl && cats.length) {
+        catEl.innerHTML = cats.map((c, idx) => `
+          <a href="/products.html?cat=${encodeURIComponent(c.name)}" class="cat-tile" data-parallax="${idx % 2 === 0 ? '0.06' : '-0.06'}">
+            <img src="${esc(c.image || PLACEHOLDER)}" alt="${esc(c.name)}" loading="lazy">
+            <div class="cat-tile-body">
+              <h3>${esc(c.name)}</h3>
+              <span>Explore Collection ♡ &rarr;</span>
+            </div>
+          </a>`).join('');
+        if (window.MMMotion) window.MMMotion.observeReveals(catEl);
+      }
+    } catch (e) {}
+
+    const rvIds = getRecentlyViewedIds();
+    const rvItems = rvIds.map(id => products.find(p => p.id === id)).filter(Boolean).slice(0, 4);
+    if (rvItems.length) {
+      document.getElementById('recentSection').style.display = '';
+      renderProducts(rvItems, 'recentGrid');
+    }
+  }
+  loadHome();
+</script>
+</body>
+</html>
